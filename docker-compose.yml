@@ -7,7 +7,7 @@ services:
     container_name: swebssh-frontend-v2
     restart: unless-stopped
     ports:
-      - "127.0.0.1:18111:80"
+      - "0.0.0.0:18111:80"
     depends_on:
       - backend
     networks:
