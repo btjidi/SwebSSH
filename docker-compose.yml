@@ -1,0 +1,42 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: packages/frontend/Dockerfile
+    image: swebssh-frontend:local
+    container_name: swebssh-frontend-v2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18111:80"
+    depends_on:
+      - backend
+    networks:
+      - swebssh-network-v2
+
+  backend:
+    build:
+      context: .
+      dockerfile: packages/backend/Dockerfile
+    image: swebssh-backend:local
+    container_name: swebssh-backend-v2
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: "::"
+      PORT: 3001
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      SESSION_SECRET: ${SESSION_SECRET}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+    networks:
+      - swebssh-network-v2
+
+networks:
+  swebssh-network-v2:
+    driver: bridge
+    name: swebssh-network-v2
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: fd22:7a1c::/80
+          gateway: fd22:7a1c::1

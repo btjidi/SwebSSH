@@ -1,0 +1,22 @@
+{
+  "name": "swebssh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SwebSSH monorepo for the lightweight web SSH client.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace packages/frontend",
+    "dev:backend": "npm run dev --workspace packages/backend",
+    "build": "npm run build --workspace packages/frontend && npm run build --workspace packages/backend",
+    "build:frontend": "npm run build --workspace packages/frontend",
+    "build:backend": "npm run build --workspace packages/backend",
+    "docker:build:frontend": "docker buildx build --platform linux/amd64,linux/arm64 -f packages/frontend/Dockerfile -t btjidi/swebssh-frontend:latest --push .",
+    "docker:build:backend": "docker buildx build --platform linux/amd64,linux/arm64 -f packages/backend/Dockerfile -t btjidi/swebssh-backend:latest --push ."
+  },
+  "license": "MIT",
+  "overrides": {
+    "esbuild": "^0.25.0"
+  }
+}
